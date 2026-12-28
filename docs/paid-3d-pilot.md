@@ -1,0 +1,27 @@
+# Paid 3D property pilot
+
+28 December 2026 · [Native Time Machine](../README.md)
+
+## Decision
+
+Request two samples for the same Chester County test lot before committing to an annual plan. Nearmap's [public coverage checker](https://www.nearmap.com/coverage) resolved the test coordinates to the correct address and showed 3D, True Ortho, oblique, vertical, panorama and AI under available content. October 2026 was the latest general update. The checker does not establish the 3D flight date, actual feature quality, downloadable entitlements or API plan. The public 2025 DVRPC image already in the study is a separate 2D product.
+
+1. Ask for [3D Export](https://help.nearmap.com/kb/articles/740-3d-export-formats) as tiled OBJ with materials, texture files and spatial reference, or Cesium 3D Tiles. Inspect the garage side, eaves, detached structures, trees and paving from eye level. Confirm how far the model can be simplified without losing roof shape. A unified textured surface may join a tree to a roof or fill space beneath foliage. Keep it as a switchable reference until tested.
+2. Trial the [Transactional Content API](https://developer.nearmap.com/docs/transactional-content-api) on the same area. Request terrain (DTM), top surface (DSM), vertical imagery and the AI assessment add-on for [footprints](https://help.nearmap.com/kb/articles/787-ai-pack-building-footprints), [height](https://help.nearmap.com/kb/articles/788), [surfaces](https://help.nearmap.com/kb/articles/795) and vegetation. Check matching survey dates and resource availability. Ask separately about the [True Ortho endpoint](https://developer.nearmap.com/docs/dsm-and-true-ortho-api). The transactional endpoint does not promise a downloadable textured mesh.
+
+## Integration if licensed
+
+Call /coverage/v2/tx on a backend with a buffered lot polygon. Treat this as potentially billable. Record costOfTransaction in credits and reuse the transaction token within its validity window. Keep keys, tokens, vendor files and real-property fixtures out of Git. Request raster layers via /staticmap/v3/surveys/{surveyId}/{type}.{format} and feature JSON via /ai/features/v4/tx/surveyresources/{aiResourceId}/features.json. Never embed a token in a saved garden.
+
+Normalize horizontal coordinates to EPSG:2272, then subtract the existing site center. Confirm vertical datum, scale and reference elevation separately. Use independent checkpoints before applying any translation. Compare the footprint against wall bases. Estimate roof planes from surface heights inside each structure, excluding vegetation. Building peak height alone cannot describe a roof. Use the terrain for footsteps, clean solids for building collisions and shadow casting, and user-confirmed stems for tree collisions. Preserve editable surface classifications and homeowner overrides in priority to any refresh. Avoid duplicate shadows from the raw mesh. In this repository, compare against [surface.ts](../src/simulation/surface.ts) and [walkNavigation.ts](../src/simulation/walkNavigation.ts) in an isolated preview before replacing any defaults.
+
+## Purchase gates
+
+- [Published mesh accuracy](https://help.nearmap.com/kb/articles/85-3d-products) is 28 cm horizontal and 37.8 cm vertical RMSE. These are statistical errors. A 15 cm mesh resolution cannot support an automatic six-inch guarantee.
+- Compare at least six independently measured horizontal controls including garage corners, both driveway sides, a walk bend and any accessory building. Reserve at least three for testing. Report errors per control, median and maximum, including the original model as a baseline. Flag anything over 0.5 ft at paving or 1 ft at a trunk for review. Compare two dated shadow-tip observations on clear days. At 20 degrees sun altitude a 1 ft roof-height error alone moves the shadow about 2.75 ft on level ground.
+- Require separate price quotes for the pilot, minimum commitment, 100 and 1,000 unique homes per month, repeat visits and AI. [MapBrowser's published minimum](https://help.nearmap.com/kb/articles/1759-current-view-export-area-usage) is 50 square miles of export allowance. Ask for a sample or alternative agreement. Do not apply that minimum to transactional API calls.
+- Get written permission for interactive homeowner use, server-side geometry extraction, rendering, collision and sunlight computation, saved derivatives, retention after cancellation and any files exported by users. Review the [master agreement](https://www.nearmap.com/legal/master-subscription-agreement) and [product terms](https://www.nearmap.com/legal/product-specific-terms). Keep the client and adapters open source and vendor data private. A file format conversion does not grant redistribution rights.
+
+## Alternatives
+
+[Google Photorealistic 3D Tiles](https://developers.google.com/maps/documentation/tile/policies) is a visual benchmark. Its standard policies restrict nonvisual analysis and extraction. [Aurora Expert Models](https://docs.aurorasolar.com/reference/design-requests) offers residential CAD modeling including buildings and trees, with API ordering. Confirm access to separate 3D roof planes and tree records, plus reuse rights, before a trial. [Hover](https://hover.to/pricing/) is a single-house fallback using phone photos. Check [CAD export entitlements](https://help.hover.to/en/articles/13170845-how-do-i-export-files-from-hover) and how to tie the local model to site coordinates.
